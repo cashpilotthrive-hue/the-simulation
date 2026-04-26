@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Simulation | Crypto Scam Awareness</title>
+    <meta name="description" content="Enter the simulation. Discover the truth behind crypto recovery scams through an immersive VR experience.">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon-blue: #00f0ff; --neon-purple: #bf00ff; --neon-pink: #ff00aa; --dark-bg: #0a0a0f; --card-bg: #12121a; --text-light: #e0e0e0; --text-dim: #888; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Rajdhani', sans-serif; background: var(--dark-bg); color: var(--text-light); line-height: 1.7; }
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px); background-size: 50px 50px; z-index: -1; animation: gridMove 20s linear infinite; }
+        @keyframes gridMove { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+        header { padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 240, 255, 0.15); backdrop-filter: blur(20px); position: fixed; width: 100%; z-index: 1000; background: rgba(10, 10, 15, 0.85); }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2px; cursor: pointer; }
+        nav { display: flex; gap: 30px; }
+        nav a { color: var(--text-light); text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue); }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px; }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900; margin-bottom: 20px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero .subtitle { font-size: 1.25rem; color: var(--text-dim); margin-bottom: 40px; max-width: 650px; }
+        .btn { padding: 16px 45px; font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s ease; text-decoration: none; border-radius: 5px; }
+        .btn-primary { background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); color: var(--dark-bg); box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(0, 240, 255, 0.5); }
+        .btn-secondary { background: transparent; color: var(--neon-blue); border: 2px solid var(--neon-blue); }
+        .btn-secondary:hover { background: var(--neon-blue); color: var(--dark-bg); }
+        .stats { display: flex; justify-content: center; gap: 60px; padding: 60px 20px; flex-wrap: wrap; border-top: 1px solid rgba(0, 240, 255, 0.1); border-bottom: 1px solid rgba(0, 240, 255, 0.1); }
+        .stat-item { text-align: center; }
+        .stat-number { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--neon-blue); }
+        .stat-label { color: var(--text-dim); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .vr-section { padding: 100px 20px; max-width: 900px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-bottom: 15px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .level { background: var(--card-bg); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 15px; padding: 40px; margin-bottom: 30px; position: relative; }
+        .level::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); }
+        .level-number { font-family: 'Orbitron', sans-serif; font-size: 4rem; font-weight: 900; position: absolute; top: -5px; right: 20px; opacity: 0.08; }
+        .level h3 { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: var(--neon-blue); margin-bottom: 20px; }
+        .level p { color: var(--text-dim); margin-bottom: 15px; }
+        .highlight { font-size: 1.4rem; color: var(--neon-blue); font-family: 'Orbitron', sans-serif; margin: 20px 0; }
+        .philosophical { font-style: italic; color: var(--text-light); padding: 15px 20px; border-left: 3px solid var(--neon-purple); background: rgba(191, 0, 255, 0.05); margin: 20px 0; }
+        .warning-box { background: rgba(255, 0, 170, 0.1); border-left: 3px solid var(--neon-pink); padding: 18px 22px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        .loop-detected { background: rgba(191, 0, 255, 0.1); border: 1px solid var(--neon-purple); padding: 18px 22px; margin: 20px 0; border-radius: 8px; font-family: 'Orbitron', sans-serif; text-align: center; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .awakening { padding: 100px 20px; background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.03)); }
+        .path-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .path-item { background: var(--card-bg); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 12px; padding: 35px 25px; text-align: center; transition: 0.3s; }
+        .path-item:hover { transform: translateY(-8px); border-color: var(--neon-purple); box-shadow: 0 15px 50px rgba(191, 0, 255, 0.2); }
+        .path-item .icon { font-size: 2.8rem; margin-bottom: 15px; }
+        .path-item h4 { font-family: 'Orbitron', sans-serif; color: var(--neon-blue); margin-bottom: 12px; }
+        .path-item p { color: var(--text-dim); font-size: 0.95rem; }
+        .blog-section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .blog-card { background: var(--card-bg); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 12px; overflow: hidden; transition: 0.3s; }
+        .blog-card:hover { transform: translateY(-5px); border-color: var(--neon-blue); }
+        .blog-image { height: 180px; background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(191, 0, 255, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .blog-content { padding: 25px; }
+        .blog-content h3 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; margin-bottom: 10px; }
+        .blog-content p { color: var(--text-dim); font-size: 0.9rem; }
+        .newsletter { padding: 100px 20px; text-align: center; }
+        .newsletter-box { max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 20px; padding: 50px 30px; }
+        .newsletter h2 { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; margin-bottom: 15px; }
+        .newsletter p { color: var(--text-dim); margin-bottom: 30px; }
+        .newsletter-form { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .newsletter-form input { flex: 1; min-width: 250px; padding: 15px 20px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; color: var(--text-light); font-family: 'Rajdhani', sans-serif; }
+        .newsletter-form button { padding: 15px 35px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); border: none; border-radius: 8px; color: var(--dark-bg); font-family: 'Orbitron', sans-serif; font-weight: 700; cursor: pointer; }
+        .final-question { padding: 100px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .final-question h2 { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--neon-pink); margin-bottom: 30px; }
+        .final-question p { font-size: 1.25rem; color: var(--text-dim); margin-bottom: 25px; font-style: italic; }
+        footer { padding: 60px 20px 40px; border-top: 1px solid rgba(0, 240, 255, 0.15); text-align: center; }
+        .footer-bottom .hashtags { font-family: 'Orbitron', sans-serif; color: var(--neon-blue); margin-bottom: 15px; }
+        .footer-bottom p { color: var(--text-dim); }
+        @media (max-width: 768px) { header { padding: 12px 20px; } nav { display: none; } .hero h1 { font-size: 2.2rem; } .stats { gap: 30px; } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <header><div class="logo">THE SIMULATION</div><nav><a href="#home">Home</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#newsletter">Subscribe</a></nav></header>
+    <section class="hero" id="home">
+        <h1>ENTER THE SIMULATION</h1>
+        <p class="subtitle">Crypto Recovery Scam VR — Not a game, but it plays like one. Put on your headset and discover the truth behind the illusion.</p>
+        <div><a href="#experience" class="btn btn-primary">Start Experience</a><a href="#about" class="btn btn-secondary" style="margin-left:15px">Learn More</a></div>
+    </section>
+    <div class="stats">
+        <div class="stat-item"><div class="stat-number">$4B+</div><div class="stat-label">Lost to Crypto Scams</div></div>
+        <div class="stat-item"><div class="stat-number">80%</div><div class="stat-label">Recovery Scams</div></div>
+        <div class="stat-item"><div class="stat-number">1M+</div><div class="stat-label">Victims Worldwide</div></div>
+    </div>
+    <section class="vr-section" id="experience">
+        <div class="section-header"><h2>🎮 THE EXPERIENCE</h2><p>Three levels. One awakening. Are you ready to see the truth?</p></div>
+        <div class="level"><div class="level-number">01</div><h3>LEVEL 1: THE AD APPEARS</h3><p>You're scrolling through the digital realm when suddenly —</p><p class="highlight">💰 "RECOVER YOUR LOST BITCOIN!"</p><p>A glowing offer. A promise. A second chance.</p><div class="philosophical">But pause, traveler. Why does the universe offer easy exits? What does the ego seek when it has already lost?</div><div class="warning-box">⚠️ THE MIRROR ASKS: <em>Do you seek recovery — or reassurance?</em></div></div>
+        <div class="level"><div class="level-number">02</div><h3>LEVEL 2: THE TRAP OPENS</h3><p>You click. A voice emerges: "Just pay a small fee. Trust the process."</p><p>You pay. Then another. Then another.</p><p>The ego whispers: <em>This time will be different.</em></p><div class="loop-detected">🔄 REALIZATION: You were not scammed again. You never stopped being scammed.</div></div>
+        <div class="level"><div class="level-number">03</div><h3>LEVEL 3: GAME OVER</h3><p>Your wallet is empty. Twice.</p><div class="philosophical" style="border-color:var(--neon-blue);background:rgba(0,240,255,0.05)">There is no external enemy. Only the internal pull toward what we desperately want to believe.</div></div>
+    </section>
+    <section class="awakening" id="about">
+        <div class="section-header"><h2>🛡️ THE AWAKENED PATH</h2><p>Four pillars of wisdom</p></div>
+        <div class="path-items">
+            <div class="path-item"><div class="icon">🌊</div><h4>Release</h4><p>The universe does not owe you recovery. Accept what was lost.</p></div>
+            <div class="path-item"><div class="icon">🔒</div><h4>Self-Trust</h4><p>No one will save you from your past choices — except you.</p></div>
+            <div class="path-item"><div class="icon">🧠</div><h4>Wisdom</h4><p>True security is not in reclaiming loss, but in releasing the need to.</p></div>
+            <div class="path-item"><div class="icon">⚡</div><h4>Awareness</h4><p>Your greatest protection is not vigilance — it is wisdom.</p></div>
+        </div>
+    </section>
+    <section class="blog-section" id="blog">
+        <div class="section-header"><h2>📚 LATEST INSIGHTS</h2></div>
+        <div class="blog-grid">
+            <div class="blog-card"><div class="blog-image">🎯</div><div class="blog-content"><h3>5 Signs of a Recovery Scam</h3><p>Learn to spot the red flags before they take your money twice.</p></div></div>
+            <div class="blog-card"><div class="blog-image">💡</div><div class="blog-content"><h3>Why We Fall for Easy Fixes</h3><p>The psychology behind why we keep chasing lost investments.</p></div></div>
+            <div class="blog-card"><div class="blog-image">🛡️</div><div class="blog-content"><h3>Protecting Your Crypto Identity</h3><p>Essential security practices every investor should know.</p></div></div>
+        </div>
+    </section>
+    <section class="newsletter" id="newsletter">
+        <div class="newsletter-box"><h2>📧 STAY AWAKENED</h2><p>Get weekly insights, scam alerts, and wisdom delivered to your inbox.</p><form class="newsletter-form"><input type="email" placeholder="Enter your email" required><button type="submit">Subscribe</button></form></div>
+    </section>
+    <section class="final-question"><h2>🎯 THE FINAL QUESTION</h2><p>When the offer glitters, ask not <em>"Is this real?"</em></p><p style="color:var(--neon-blue)">Ask: <em>"Why do I so desperately need this to be real?"</em></p><p>Save this. Share it. Let others awaken.</p></section>
+    <footer><div class="footer-bottom"><div class="hashtags">#CryptoWisdom #ScamAwareness #InnerWork #TheSimulation</div><p>© 2026 The Simulation. Built for awareness. Shared for protection.</p></div></footer>
+</body>
+</html>
